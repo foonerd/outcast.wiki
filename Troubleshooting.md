@@ -1,0 +1,81 @@
+# Troubleshooting
+
+Every message the plugin's page and the status can show, what it means and what to do. The first place to look is always the status button; the second, the [[Dashboard]]; the third, the core's log on [[Logging]].
+
+## The page refuses a save
+
+The page checks what can be checked before anything is written; the message names the field.
+
+| Message | What to do |
+| --- | --- |
+| The server is missing. | Fill in the server's host name or address. |
+| *Field* must be a number from 1 to 65535. | A port. |
+| *Field* must be a whole number. | A bitrate, a sample rate, a time: digits only. |
+| The mount point must start with / and hold no spaces. | `/live.mp3`, not `live.mp3`. |
+| The source password is missing. | The server's source password. |
+| The passphrase must be 10 to 79 characters, or empty. | SRT's own rule. |
+| The ingest address must look like rtmp://host/application. | Or `rtmps://`; the stream key goes in its own field, not in the address. |
+| A stream key is needed. | The platform's key or stream name. |
+| HLS must be served on the player, go to an origin, or both. | Serve on the player on, or an origin chosen. |
+| The origin address must look like http://host/path/ or https://host/path/. | A folder, with the trailing slash. |
+| Packed audio takes AAC or MP3; choose fragmented MP4 for FLAC or Opus. | The segment form and the codec disagree. |
+| The endpoint must look like https://host/. | The bucket's endpoint, no bucket name in it. |
+| The bucket name must be lower-case letters, digits, dots and dashes. | As S3 names buckets. |
+| An access key and a secret key are needed. | Both. |
+| The dashboard address must be a host name or an IP address, without http:// or a port. | `studio-pi.lan` or `10.0.0.7`, nothing more. |
+| *Field* must hold no quotation marks or line breaks. | A name or a description. |
+| The folder must be an absolute path, starting with /. | The recording folder. |
+| *Field* must be from *min* to *max*. | A range the page states. |
+| The settings could not be saved: … | The plugin's configuration could not be written; the reason follows. The player's `/data` is full or read-only. |
+
+## Enabling the plugin fails
+
+| Message | Meaning | What to do |
+| --- | --- | --- |
+| The tap library for this player's architecture is missing from the plugin. | The zip did not carry `lib/<arch>/libevotap.so` for this player. | A release zip carries all four; a zip built by hand may not. Install the release. |
+| The player's ALSA could not load the tap: … | The preflight, a second of sound through the tap into nothing, failed before anything was changed. | The reason follows; a player whose ALSA is unusual (a custom `asound.conf`) is the common cause. Nothing was changed. |
+| The audio chain did not take the tap; the change was taken back: … | The chain as written with the tap did not open; the plugin took its contribution back. | The player plays as before. The reason names the chain's problem; another plugin's contribution is the common cause. |
+| The core could not be started: … | The systemd unit did not start. | `journalctl -u outcast` on the player says why. |
+
+## The status
+
+| Line | Meaning | What to do |
+| --- | --- | --- |
+| The core is not running. | The unit is down. | `sudo systemctl status outcast` on the player; the log says why. Disable and enable the plugin to reinstall the unit. |
+| The tap is not in the audio chain: … | The chain was written without the tap. | Disable and enable the plugin. |
+| The tap was taken out of the audio chain by a later change | Another plugin or an output change rewrote the chain. | Disable and enable the plugin to put it back. |
+| The tap is served by another plugin's library, not the same build | Two plugins ship the tap at different versions. | Update the older plugin; the core's ring reader says in the status if the other build does not fit. |
+| Nothing is playing. | No ring. | The player is stopped, or plays through something that bypasses its chain. Start playback; if the status stays the same, check the chain with the lines above. |
+
+## An uplink's reasons
+
+The reason beside `waiting`, `connecting` or `error` is the uplink's own words, with the destination's answer where there was one.
+
+| Reason | Uplink | Meaning | What to do |
+| --- | --- | --- | --- |
+| host: failed to lookup address information | any | The name does not resolve. | Check the host name; try the IP address. |
+| connect: Connection refused | any | Nothing listens on that port. | Check the port, and that the server is up. |
+| no answer from host:port within N s | SRT, transport stream, RTMP | The host is there but did not answer in time. | A firewall, or a listener not yet up. |
+| refused: … | Icecast, SHOUTcast, RTMP | The server answered and said no; its words follow. | A wrong password, mount, stream key or application, or a codec the server does not take. |
+| the server closed the connection while asking to publish | RTMP | The ingest hung up at the publish request. | Usually a wrong stream key or application. |
+| peer stalled: N bytes not taken for M s | Icecast, transport stream | The destination stopped reading; the connection is dropped and made again. | A server that froze or a link that went; nothing to do here. |
+| connection lost: … / link lost: … | any | The connection ended; it is made again. | Nothing, unless it keeps happening: then the path. |
+| encoder: … / encoder gone: … | any | The encoder child failed or ended. | The reason follows; a bitrate or rate the codec cannot do is the common cause. Choose a preset. |
+| … during the handshake / host: not a name TLS takes / no certificate in it | RTMPS, HTTPS origins | TLS failed. | The certificate does not cover the name, or the authority is not trusted: give the authority's PEM file under Advanced for a private server. |
+| cannot listen on port N: Address in use | network stream, HLS, dashboard | The port is taken on the player. | Another port. Volumio itself uses 80, 3000 and 8001. |
+| origin: … / name: the origin answered 4xx or 5xx | HLS | The origin refused or failed; the player's own playlist goes on. | 401 or 403: the user, the password, the keys or the bucket's policy. 404: the folder or the bucket does not exist. 5xx: the origin's own trouble. |
+| listener refused: N already | network stream | The listener limit is reached. | Raise it, up to 64. |
+| title not taken: … | Icecast, SHOUTcast | The metadata push was refused. | The server's admin password for SHOUTcast, or a mount the credentials do not cover. The stream itself goes on. |
+
+## The dashboard
+
+| Symptom | What to do |
+| --- | --- |
+| The buttons are not on the Status section. | The dashboard is off in Watching the programme, or the player has no network address the plugin could find. Switch it on; set the address. |
+| The page does not open from the button. | The address under the button is how the plugin thinks browsers reach the player; set **Dashboard address** to the name or address you use. |
+| The page says "the core does not answer". | The core is down, or the port changed. The status button says which. |
+| The page opened in a tab with no way back. | Use **Open the dashboard here** instead; or the page's own Close button. |
+
+## Still stuck
+
+The core's log has the whole story, every connection attempt with its reason: [[Logging]]. An issue on [GitHub](https://github.com/foonerd/outcast/issues) with the status text, the relevant lines of the log (passwords and keys never appear in it) and the player's model and Volumio version is the fastest way to an answer.
