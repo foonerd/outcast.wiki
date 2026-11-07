@@ -7,7 +7,7 @@ From nothing to the first stream in a few minutes: install the plugin, let it pu
 | Way | How |
 | --- | --- |
 | The plugin store | Volumio's Plugins page, Search, Audio Interface: Outcast Uplink. Install, then enable. |
-| A release zip | Download `outcast-<version>.zip` from the [releases](https://github.com/foonerd/outcast/releases) (the latest, not a pre-release, unless you were asked to try one), and install it through Volumio's plugin manager as Volumio's own guide describes for a zip; or over SSH, unzip it into a folder on the player and run `volumio plugin install` inside that folder. Then enable it on the Plugins page. |
+| A release zip | Download `outcast-<version>.zip` from the [releases](https://github.com/foonerd/outcast/releases) (the latest, not a pre-release, unless you were asked to try one). On the player's `http://<player>/dev` page set **Plugins Test Mode** to TRUE; the Plugins page then takes a plugin zip by upload. Install it, then enable it on the Plugins page; set test mode back to FALSE after if you like. Over SSH instead: unzip it into a folder on the player and run `volumio plugin install` inside that folder. |
 
 The zip carries the core, the encoder and the tap for every Volumio architecture (`arm`, `armv7`, `armv8`, `x64`); the install picks the player's. Every release is signed; [[Licences]] says how to check a download by hand.
 

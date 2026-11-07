@@ -78,4 +78,4 @@ The reason beside `waiting`, `connecting` or `error` is the uplink's own words, 
 
 ## Still stuck
 
-The core's log has the whole story, every connection attempt with its reason: [[Logging]]. An issue on [GitHub](https://github.com/foonerd/outcast/issues) with the status text, the relevant lines of the log (passwords and keys never appear in it) and the player's model and Volumio version is the fastest way to an answer.
+The core's log has the whole story, every connection attempt with its reason: [[Logging]]. For an issue on [GitHub](https://github.com/foonerd/outcast/issues), send a log report from the player's `http://<player>/dev` page (**Send Log or bug report**: a line on what you were doing, Send, copy the address it gives) and put that address in the issue with the status text and the player's model and Volumio version. Passwords and keys never appear in the log.

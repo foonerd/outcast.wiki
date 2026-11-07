@@ -31,10 +31,13 @@ The plugin's lines are in Volumio's own log, prefixed `outcast:`:
 
 ```sh
 sudo journalctl -u volumio -f | grep -i outcast
-volumio logdump                           # Volumio's own log bundle, for a bug report
 ```
 
 They say what the page did: a section saved, the uplinks file written, the core told to reload, the title handed over, the tap's preflight and the chain's verification on enable.
+
+## A log report for an issue
+
+Volumio's own way of sharing a player's logs, which carries the plugin's lines and the core's: open `http://<player>/dev` in a browser, write a line under **Send Log or bug report** saying what you were doing, press **Send**, and copy the address the page gives back. Put that address in the issue; nobody has to read a log over your shoulder, and passwords and keys are not in it.
 
 ## The status file
 
