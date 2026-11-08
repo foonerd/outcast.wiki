@@ -7,7 +7,7 @@ Whatever the player plays, written to files in a folder of the player: FLAC, WAV
 | Field | What it takes |
 | --- | --- |
 | Recording | On or off. |
-| Folder | Where the files go. `/data/INTERNAL/outcast/recordings` unless set otherwise: under `/data/INTERNAL/outcast` the files are on the player's own storage and reachable over the player's network share (the `INTERNAL` share). An absolute path, starting with `/`. In this release the core may write under `/data/INTERNAL/outcast` only (its unit keeps the rest of the file system read-only), so a folder elsewhere, a mounted NAS included, ends in an `error` with the reason; a release that opens other folders is on the way. |
+| Folder | Where the files go. `/data/INTERNAL/outcast/recordings` unless set otherwise: under `/data/INTERNAL` the files are on the player's own storage and reachable over the player's network share (the `INTERNAL` share); a mounted NAS folder under `/mnt` works too. An absolute path, starting with `/`. (Before 0.1.18 the core could write under `/data/INTERNAL/outcast` only, and any other folder ended in an `error`.) |
 | Settings | FLAC as played keeps every bit of what the player plays at its own rate; the others for smaller files or a fixed rate. The whole list is on [[Settings]]. |
 | Advanced | The codec (FLAC, WAV, MP3, AAC, Opus, Ogg Vorbis), the bitrate (for the lossy ones), the sample rate (0 for the player's own, nothing resampled) and the channels (the player's own, stereo, mono). |
 | Files | A file per track starts a new file at every title the player shows; one per stream runs from play to stop. |
@@ -29,4 +29,4 @@ The moment is the player's local time. With "as played" the file is at the strea
 
 ## Where to find them
 
-On the player's network share, the folder `INTERNAL/outcast/recordings` unless set otherwise; or over SSH under `/data/INTERNAL/outcast/recordings`. A different folder under `/data/INTERNAL/outcast` has to be writable by the `volumio` user, which the core runs as.
+On the player's network share, the folder `INTERNAL/outcast/recordings` unless set otherwise; or over SSH under `/data/INTERNAL/outcast/recordings`. A different folder has to be writable by the `volumio` user, which the core runs as; the core may write under `/data`, `/mnt` and `/media`, not under the system's own folders.

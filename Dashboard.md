@@ -26,13 +26,14 @@ The address is `http://<player>:8020/` unless the port was changed; type it into
 | Header | The core's version, the tap's tag, how long the core has been up, and the last thing that went wrong outside an uplink, if anything. |
 | Programme | What the player is playing as the tap sees it (the rate, the channels, the sample format, DSD when it is), the title the player shows, how many streams the core has followed and how much it has carried, and dead air. The badge says **on air**, **silent** (the player is not playing) or **dead air**. |
 | Level | RMS and peak per channel from the tap's meter, in dBFS from −60 to 0, the white line the peak. "No level" means the tap is not measuring: nothing is playing. |
+| Player | The machine under the uplinks, read once a second from what the kernel keeps (no process is run): the whole player's CPU with the load averages over 1, 5 and 15 minutes; Outcast's own share, the core and its encoders together, with the encoders' alone; memory used and Outcast's own; the processor's temperature where the player has a sensor, amber from 70 °C and red from 80; and what goes out, the uplinks' total and the player's interface. |
 | Uplinks | One row per uplink: its name and id, its state as a badge, where it goes, its counters, and its last error while it is not up. The title says how many are up. |
 
 The states and what each means are on [[Status-and-Monitoring]]. The counters by kind:
 
 | Uplink | Counters |
 | --- | --- |
-| Every uplink | Bytes sent or written, time since the state last changed, connections made again, silence (the uplink is carrying its own silence because the player stands still). |
+| Every uplink | Bytes sent or written, time since the state last changed, connections made again, what its encoder costs (percent of all the player's cores, last second), silence (the uplink is carrying its own silence because the player stands still). |
 | Icecast, RTMP, transport stream | Pieces of the stream dropped for not keeping up, if any. |
 | SRT | The link's round trip in milliseconds and the packets lost on the way, as the listener reports them. |
 | HLS | Segments cut, segments waiting for the origin, connections open on the player's HLS server, requests refused at its connection limit; a **playlist** link. |

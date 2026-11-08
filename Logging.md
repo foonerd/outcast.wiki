@@ -59,13 +59,16 @@ Volumio's own way of sharing a player's logs, which carries the plugin's lines a
   "level": { "peak_db": [-6.3, -6.7], "rms_db": [-14.8, -15.6], "at": 1762553400 },
   "dead_air": false,
   "quiet_seconds": 0,
+  "system": { "cpu_pct": 18.4, "cores": 4, "load1": 0.42, "load5": 0.37, "load15": 0.31,
+              "outcast_cpu_pct": 6.3, "encoders_cpu_pct": 4.4, "mem_used_mb": 742, "mem_total_mb": 3891,
+              "outcast_rss_mb": 38, "temp_c": 52.3, "uplinks_kbps": 412.0, "net_tx_kbps": 455.0, "net_iface": "eth0" },
   "uplinks": [
     {
       "id": "icecast", "kind": "icecast", "state": "connected",
       "detail": "radio.example.org:8000/radio.mp3", "since": 1762552810,
       "bytes": 9600000, "reconnects": 0, "dropped": 0, "last_error": "",
       "listeners": 0, "files": 0, "title": "Artist - Title", "silence": false,
-      "rtt_ms": 0, "lost_packets": 0, "segments": 0, "pending": 0
+      "rtt_ms": 0, "lost_packets": 0, "segments": 0, "pending": 0, "cpu_pct": 1.4
     }
   ]
 }
@@ -81,7 +84,8 @@ Volumio's own way of sharing a player's logs, which carries the plugin's lines a
 | `last_error` | The last thing that went wrong outside an uplink: a configuration that did not read, a dashboard port that could not be bound. |
 | `level` | The newest reading of the tap's meter: peak and RMS per channel in dBFS, and when. |
 | `dead_air`, `quiet_seconds` | Whether the programme has been below the dead-air level for the dead-air time, and for how long it has been quiet. |
-| `uplinks[]` | One entry per uplink: its id and kind, its state, where it goes, when the state last changed, bytes sent, connections made again, pieces dropped, the last error, listeners (network stream, HLS connections), files written (recording), the title it carries, whether it is carrying its own silence, the SRT round trip and losses, the HLS segments cut and pending. |
+| `system` | The machine, read once a second: the whole player's CPU busy (percent of all cores) and the load averages; Outcast's share (`outcast_cpu_pct`, the core and its encoders) and the encoders' alone; memory used and total in MB, and Outcast's resident memory; the processor's temperature in °C (absent without a sensor); the uplinks' total output and the player's interface output in kbit/s, with the interface's name. Absent for the first second after the core starts. |
+| `uplinks[]` | One entry per uplink: its id and kind, its state, where it goes, when the state last changed, bytes sent, connections made again, pieces dropped, the last error, listeners (network stream, HLS connections), files written (recording), the title it carries, whether it is carrying its own silence, the SRT round trip and losses, the HLS segments cut and pending, and `cpu_pct`, what its encoder cost in the last second as a percent of all cores. |
 
 ## The control socket
 
