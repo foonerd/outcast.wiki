@@ -88,6 +88,8 @@ Volumio's own way of sharing a player's logs, which carries the plugin's lines a
 | `dead_air_level` | The dead-air floor as set, in dBFS, for the page's meter. |
 | `since` | What happened since the mark (`at`, seconds since the epoch: the core's start or the dashboard's Clear): `dead_air_events`, `dead_air_seconds`, `dead_air_last`; `reconnects` and `reconnects_by` uplink id; `errors`, `error_last`, `error_last_at`; `cpu_peak`, `outcast_peak`, `temp_peak`, `listeners_peak`; `bytes` carried and `uplinks_kbps_avg`; `lost` and `dropped`; `overs` (meter hops at full scale); and `events`, the last twenty as `{at, kind, text}` with `kind` one of `dead`, `err`, `ok`, `info`. |
 | `played` | The last twenty titles the player showed, oldest first, as `{at, title}`. |
+| `dj` | DJ mode as the plugin reports it: `enabled`, the `block` in force and its `block_start`, the `next` block and `next_in` seconds, `yielded` when it stands back for the presenter; null when the plugin has said nothing. |
+| `insert` | The insert playing into the stream now, by name; empty when none. `since.inserts` counts them. |
 | `uplinks[]` | One entry per uplink: its id and kind, its state, where it goes, when the state last changed, bytes sent, connections made again, pieces dropped, the last error, listeners (network stream, HLS connections), files written (recording), the title it carries, whether it is carrying its own silence, the SRT round trip and losses, the HLS segments cut and pending, and `cpu_pct`, what its encoder cost in the last second as a percent of all cores. |
 
 ## The control socket

@@ -2,6 +2,8 @@
 
 DJ mode makes the programme: the day as blocks, each a source the player has, started at its time. Outcast carries whatever results, as it always has; with DJ mode off nothing of the player's is touched. This is the first stage; jingles and inserts into the stream come later.
 
+<p align="center"><img src="images/dj-mode.png" width="900" alt="The programme page: what is on now, the blocks, the inserts"></p>
+
 ## The programme
 
 | Term | Meaning |
@@ -32,11 +34,32 @@ flowchart LR
 
 The page's **Now** card says the block in force and since when, the next block and in how long, and whether DJ mode stands back for the presenter. The dashboard's Programme card carries the same line, and a block's start is an event in the Since card.
 
+## Inserts: jingles, IDs and announcements
+
+An insert is a WAV file played into the stream over the programme, with the programme ducked under it and brought back after. It goes to the uplinks and the recording alone: the room hears the player as before. The files live in the jingles folder on the player, `/data/INTERNAL/outcast/jingles` (the `INTERNAL` share, folder `outcast/jingles`): WAV, 8 to 32 bits or float, any rate, mono or stereo; the core fits them to the stream's rate and channels as it plays them.
+
+| Setting | Meaning |
+| --- | --- |
+| When | **Every hour at a minute** (the top of the hour at 0); **every N tracks** (counted at the ends of tracks); **at each block's start**. |
+| Soft or on the clock | Soft (the default) waits for the track playing to end, five minutes at most where no track ends, as on a web radio; **on the clock** plays at once. |
+| Under it | What the programme is taken down to under the insert: a bed at −6 dB, under at −12 dB, well under at −24 dB, or cut. The programme goes down over 0.3 s before the insert and comes back over 0.6 s after it; the insert's own edges are faded. |
+| Play now | The insert into the stream at once, from the programme page. |
+
+One insert plays at a time; another due meanwhile waits its turn. A one-bit (DSD) stream carries no inserts, since one-bit audio is not mixed; the Since card notes it. The dashboard's Programme card shows the insert playing, and each one is an event in the Since card and a count in it.
+
+```mermaid
+flowchart LR
+    P[The programme from the tap] --> M{Mixer in the core}
+    J[(A WAV in the jingles folder)] -->|fitted to the stream's rate and channels| M
+    M -->|programme ducked, insert over it| U[Every uplink and the recording]
+    R[The room's audio] -.->|untouched| R
+```
+
 ## What it does not do yet
 
-- Jingles, station IDs and announcements into the stream, on the hour or between tracks: the next stage, mixed in the core so the room's audio is untouched.
 - Fade or crossfade between blocks: a block's source starts as the player starts anything.
 - Days of the week or dates: every day is the same programme for now.
+- Inserts in MP3 or FLAC: WAV for now.
 
 ## Where it lives
 

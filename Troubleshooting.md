@@ -28,6 +28,21 @@ The page checks what can be checked before anything is written; the message name
 | *Field* must be from *min* to *max*. | A range the page states. |
 | The settings could not be saved: … | The plugin's configuration could not be written; the reason follows. The player's `/data` is full or read-only. |
 
+## The programme page refuses a save
+
+| Message | What to do |
+| --- | --- |
+| Every block needs a start time as HH:MM. | A start for each block. |
+| Two blocks start at the same time. | Move one. |
+| A block's name must hold no quotation marks or line breaks. | Plain words. |
+| A block's source must be the player's queue, a playlist or a web radio. | Choose one. |
+| A playlist block needs the playlist's name. | Pick one from the list; the list is the player's own playlists. |
+| A web radio block needs the stream's address, http:// or https://. | The stream's address, as the player plays it. |
+| An insert needs a WAV file from the jingles folder. | Put the file in `/data/INTERNAL/outcast/jingles` on the player (the `INTERNAL` share) and pick it from the list; WAV only. |
+| An insert plays every hour, every so many tracks, or at a block's start. | Choose one. |
+| An insert's minute must be 0 to 59, its track count 1 or more, and its level 0 to −60 dB. | As it says. |
+| insert *name*: … (in the Since card) | The core could not read or play the file: the reason follows (not a WAV, a format it does not read, too large, or the stream is one-bit audio). |
+
 ## Enabling the plugin fails
 
 | Message | Meaning | What to do |
