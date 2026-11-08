@@ -1,6 +1,6 @@
 # Outcast Uplink
 
-This wiki describes Outcast Uplink 0.1.18, the latest release. What changed and when is in the [changelog](https://github.com/foonerd/outcast/blob/main/CHANGELOG.md).
+This wiki describes Outcast Uplink 0.1.20, the latest release. What changed and when is in the [changelog](https://github.com/foonerd/outcast/blob/main/CHANGELOG.md).
 
 Outcast Uplink casts whatever a Volumio player plays out to any uplink: an Icecast or SHOUTcast server, an RTMP or SRT ingest, a transport stream to a decoder, HLS and DASH on the player and on your own origin or bucket, a stream on the network, or a file. Every service the player has is carried, because the sound is taken from the player's audio chain by the [evotap](https://github.com/foonerd/evotap) tap rather than from one player program; the stream's title is what the player's screen shows; and the player never waits on an uplink, so a slow or absent server costs playback nothing. Each uplink has its own encoder, transport, reconnection and status, and one failing never stops another.
 
