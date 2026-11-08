@@ -7,7 +7,7 @@ Whatever the player plays, written to files in a folder of the player: FLAC, WAV
 | Field | What it takes |
 | --- | --- |
 | Recording | On or off. |
-| Folder | Where the files go. `/data/INTERNAL/outcast/recordings` unless set otherwise: under `/data/INTERNAL` the files are on the player's own storage and reachable over the player's network share (the `INTERNAL` share); a mounted NAS folder under `/mnt` works too. An absolute path, starting with `/`. (Before 0.1.18 the core could write under `/data/INTERNAL/outcast` only, and any other folder ended in an `error`.) |
+| Folder | Where the files go. `/data/INTERNAL/outcast/recordings` unless set otherwise: under `/data/INTERNAL` the files are on the player's own storage and reachable over the player's network share (the `INTERNAL` share); a mounted NAS folder under `/mnt` works too. An absolute path, starting with `/`. (Releases before 0.1.18 could write under `/data/INTERNAL/outcast` only; any other folder ended in an `error`.) |
 | Settings | FLAC as played keeps every bit of what the player plays at its own rate; the others for smaller files or a fixed rate. The whole list is on [[Settings]]. |
 | Advanced | The codec (FLAC, WAV, MP3, AAC, Opus, Ogg Vorbis), the bitrate (for the lossy ones), the sample rate (0 for the player's own, nothing resampled) and the channels (the player's own, stereo, mono). |
 | Files | A file per track starts a new file at every title the player shows; one per stream runs from play to stop. |
