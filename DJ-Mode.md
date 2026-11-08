@@ -45,6 +45,12 @@ An insert is a WAV file played into the stream over the programme, with the prog
 | Under it | What the programme is taken down to under the insert: a bed at −6 dB, under at −12 dB, well under at −24 dB, or cut. The programme goes down over 0.3 s before the insert and comes back over 0.6 s after it; the insert's own edges are faded. |
 | Play now | The insert into the stream at once, from the programme page. |
 
+### Getting a file onto the player
+
+From the programme page itself, on any device that can open it, a phone on the station's network or VPN included: **Upload a file**, or drop a file on the Inserts card. The file lands on the player and is converted there to the WAV the mixer plays, with a progress bar on the way: AAC in M4A (what iPhones and most Android recorders make), MP3, FLAC, Ogg Vorbis or WAV, 256 MB at most, three hours at most. It then stands in the list with its length and size, with **Use** to make an insert of it and **×** to delete it from the player. A recording made on the road is in the stream within the upload's time and a few seconds: upload, Use, Play now, or set it for the next block or the next hour.
+
+Ogg Opus and WebM recordings are not read; a recorder set to AAC or MP3 is. The share and SSH still work for those who have them: the folder is the same.
+
 One insert plays at a time; another due meanwhile waits its turn. A one-bit (DSD) stream carries no inserts, since one-bit audio is not mixed; the Since card notes it. The dashboard's Programme card shows the insert playing, and each one is an event in the Since card and a count in it.
 
 ```mermaid

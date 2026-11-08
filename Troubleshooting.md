@@ -42,6 +42,10 @@ The page checks what can be checked before anything is written; the message name
 | An insert plays every hour, every so many tracks, or at a block's start. | Choose one. |
 | An insert's minute must be 0 to 59, its track count 1 or more, and its level 0 to −60 dB. | As it says. |
 | insert *name*: … (in the Since card) | The core could not read or play the file: the reason follows (not a WAV, a format it does not read, too large, or the stream is one-bit audio). |
+| Not taken: not a sound file that is read | The upload was not a format the core reads: AAC in M4A, MP3, FLAC, Ogg Vorbis and WAV are; Ogg Opus and WebM are not. Set the recorder to AAC or MP3, or convert on the device. |
+| Not taken: an upload of 256 MB at most / longer than three hours | The file is too large or too long for an insert. |
+| Not taken: a name of letters, digits, spaces, dots, dashes and underscores | The file's name held nothing usable; rename it on the device. |
+| The upload failed: the core does not answer | The page reached the player's address but not the core's port; the core is down, or the address under the button is not how this device reaches the player. |
 
 ## Enabling the plugin fails
 
