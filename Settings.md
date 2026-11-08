@@ -13,6 +13,7 @@ The plugin's page is one section per destination, then the programme watch and t
 | RTMP | The stream published to an RTMP or RTMPS ingest. | [[RTMP]] |
 | Transport stream | A transport stream over TCP or UDP. | [[Transport-Stream]] |
 | HLS | HLS, and DASH beside it, on the player and on an origin or a bucket. | [[HLS-and-DASH]] |
+| DJ mode | The switch, and the buttons that open the programme page where the blocks, the inserts and the files are set. | [[DJ-Mode]] |
 | Watching the programme | The dead-air watch and the dashboard's switch, port and address. | [[Status-and-Monitoring]], [[Dashboard]] |
 | Status | The buttons that open the dashboard, and the status button. | [[Status-and-Monitoring]] |
 
