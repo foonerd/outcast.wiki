@@ -4,6 +4,7 @@
 - [[Quick-Start]]
 - [[Settings]]
 - [[Dashboard]]
+- [[DJ-Mode]]
 - [[Status-and-Monitoring]]
 - [[Troubleshooting]]
 - [[Logging]]

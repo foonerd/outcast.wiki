@@ -13,6 +13,7 @@ Outcast Uplink casts whatever a Volumio player plays out to any uplink: an Iceca
 | [[Quick-Start]] | Install the plugin, put the tap in the audio chain, send the first stream. The entry point. |
 | [[Settings]] | The shape of the plugin's page: the sections, the presets, Advanced, keep-alive, the sample rate. |
 | [[Dashboard]] | The live page on a port of the player: how it opens, how it closes, what it shows. |
+| [[DJ-Mode]] | The programme as blocks over the day: playlists, web radios or the player's own queue, started at their times, with the presenter's hand respected. |
 | [[Status-and-Monitoring]] | The status button, dead air, every state an uplink can be in and what it means. |
 | [[Troubleshooting]] | Every message the page and the status can show, and what to do about it. |
 | [[Logging]] | Where the core writes what it does, and how to read it. |
@@ -66,4 +67,4 @@ The tap sits in the player's own audio chain and writes the sound to a ring in s
 
 ## What it is not
 
-Outcast Uplink carries sound. It makes no video, so a platform whose ingest demands a video track (most social platforms' live ingests) is not a destination yet; the [[RTMP]] page says which servers take audio alone. It is not a player, a scheduler or an automation system: it carries what the player plays, when the player plays it.
+Outcast Uplink carries sound. It makes no video, so a platform whose ingest demands a video track (most social platforms' live ingests) is not a destination yet; the [[RTMP]] page says which servers take audio alone. With DJ mode off it is not a scheduler: it carries what the player plays, when the player plays it. [[DJ-Mode]] adds the programme, the player still doing the playing.

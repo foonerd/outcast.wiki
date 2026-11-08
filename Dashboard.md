@@ -25,9 +25,13 @@ The address is `http://<player>:8020/` unless the port was changed; type it into
 | --- | --- |
 | Header | The core's version, the tap's tag, how long the core has been up, and the last thing that went wrong outside an uplink, if anything. |
 | Programme | What the player is playing as the tap sees it (the rate, the channels, the sample format, DSD when it is), the title the player shows, how many streams the core has followed and how much it has carried, and dead air. The badge says **on air**, **silent** (the player is not playing) or **dead air**. |
-| Level | RMS and peak per channel from the tap's meter, in dBFS from −60 to 0, the white line the peak. "No level" means the tap is not measuring: nothing is playing. |
 | Player | The machine under the uplinks, read once a second from what the kernel keeps (no process is run): the whole player's CPU with the load averages over 1, 5 and 15 minutes; Outcast's own share, the core and its encoders together, with the encoders' alone; memory used and Outcast's own; the processor's temperature where the player has a sensor, amber from 70 °C and red from 80; and what goes out, the uplinks' total and the player's interface. |
+| Since | What happened since the core started, or since the card's **Clear**: dead-air events with their time in all and the last one; connections made again, in all and by uplink; errors, with the last one and its time; the peaks of CPU, Outcast's share, temperature and listeners; bytes carried and the uplinks' average rate; bytes lost and pieces dropped; and the last events with their times (dead air and back on air, an uplink lost and back, an error, the uplinks' start, the clearing). Clear starts the counts again from now, for every viewer; it is the page's one write and touches nothing else. |
+| Played | The titles the player showed, newest on top with its running time, each with the time it began and how long it ran. Twenty are kept. |
+| Level | A meter bridge across the page: left and right on a scaled trough with the zones marked (green to −12 dBFS, amber to −3, red above), the instant peak as a thin line, the held peak as a marker that falls after three seconds and turns red at full scale, and the dead-air floor as a dashed line where it is set. Readouts: the peak hold per channel, RMS over ten seconds, the highest peak of the last minute, balance in dB with the louder side named, overs (meter hops at full scale since the mark) and the floor with "on air" or the quiet seconds. Under them, the last minute: RMS left and right as two lines, the peaks above them, the floor dashed. "No level" means the tap is not measuring: nothing is playing. |
 | Uplinks | One row per uplink: its name and id, its state as a badge, where it goes, its counters, and its last error while it is not up. The title says how many are up. |
+
+The header carries a clock, the time of the device looking at the page.
 
 The states and what each means are on [[Status-and-Monitoring]]. The counters by kind:
 
@@ -54,8 +58,8 @@ In the Watching the programme section of the plugin's page:
 
 ## For your own page
 
-The dashboard is a page over one route: `http://<player>:8020/status.json` is the core's status as JSON, the same document the plugin reads, with `Access-Control-Allow-Origin: *`, so a page of your own on another host can poll it too. The fields are those of the status file described on [[Logging]]. The server answers `GET` and `HEAD` on `/` and `/status.json`, 404 anything else, 405 any other method, holds eight connections at once and answers the rest with 503 and `Retry-After: 1`, so a flood never costs the player. The page fetches nothing from anywhere else: no script, no font, no stylesheet from outside the player, so it works on an isolated network.
+The dashboard is a page over one route: `http://<player>:8020/status.json` is the core's status as JSON, the same document the plugin reads, with `Access-Control-Allow-Origin: *`, so a page of your own on another host can poll it too. The fields are those of the status file described on [[Logging]]. The server answers `GET` and `HEAD` on `/` and `/status.json`, `POST /since/clear` (the counts started again, 204), 404 anything else, 405 any other method, holds eight connections at once and answers the rest with 503 and `Retry-After: 1`, so a flood never costs the player. The page fetches nothing from anywhere else: no script, no font, no stylesheet from outside the player, so it works on an isolated network.
 
 ## What it is not
 
-A view, not a control surface. Nothing on the page changes anything; the settings stay on the plugin's page, where the operator is signed in to Volumio. The page carries no secret either: an uplink's row names the server and the mount, never the password or the stream key.
+A view, not a control surface. The one thing the page can do is clear its own counts; the settings stay on the plugin's page, where the operator is signed in to Volumio, and nothing on the dashboard reaches an uplink. The page carries no secret either: an uplink's row names the server and the mount, never the password or the stream key.
