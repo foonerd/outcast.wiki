@@ -31,7 +31,7 @@ The address is `http://<player>:8020/` unless the port was changed; type it into
 | Level | A meter bridge across the page: left and right on a scaled trough with the zones marked (green to −12 dBFS, amber to −3, red above), the instant peak as a thin line, the held peak as a marker that falls after three seconds and turns red at full scale, and the dead-air floor as a dashed line where it is set. Readouts: the peak hold per channel, RMS over ten seconds, the highest peak of the last minute, balance in dB with the louder side named, overs (meter hops at full scale since the mark) and the floor with "on air" or the quiet seconds. Under them, the last minute: RMS left and right as two lines, the peaks above them, the floor dashed. "No level" means the tap is not measuring: nothing is playing. |
 | Uplinks | One row per uplink: its name and id, its state as a badge, where it goes, its counters, and its last error while it is not up. The title says how many are up. |
 
-The header carries a clock, the time of the device looking at the page.
+The header carries a clock, the time of the device looking at the page, and links to the programme page ([[DJ-Mode]]) and to **About**: what Outcast Uplink is, with its version, repository, wiki and releases; the [evo framework](https://evoframework.org) it is part of, with a code to scan; what it is built of, with the licences; and how to support it. About is a page of the core's at `/about` on the same port, like the other two.
 
 The states and what each means are on [[Status-and-Monitoring]]. The counters by kind:
 
