@@ -23,7 +23,7 @@ The versions are pinned by the repository's `components/*.lock` files; each is f
 
 ```mermaid
 flowchart LR
-    TAG["A tag, v0.1.27 say"] --> CI[GitHub Actions]
+    TAG["A tag, v0.1.28 say"] --> CI[GitHub Actions]
     CI --> CHECK["The check: format, lints,<br/>tests, docs, the plugin's tests"]
     CHECK --> BUILD["Cross builds: arm, armv7, armv8, x64"]
     BUILD --> FETCH["The components fetched<br/>and verified against the evo key"]
