@@ -1,6 +1,6 @@
 # Dashboard
 
-The dashboard is a page of the core's own, served from the core's memory on a port of the player, for watching the programme, the level, dead air and every uplink from anything on the network, a second at a time. It is the same status the plugin's status button shows, live, on a page made for a studio wall, a second screen, a phone.
+The dashboard is a page of the core's own, served from the core's memory on a port of the player, for watching the programme, the level, dead air and every uplink from anything on the network: the level as it moves, the rest a second at a time. It is the same status the plugin's status button shows, live, on a page made for a studio wall, a second screen, a phone.
 
 <p align="center"><img src="images/dashboard.png" width="900" alt="The dashboard"></p>
 
@@ -28,7 +28,7 @@ The address is `http://<player>:8020/` unless the port was changed; type it into
 | Player | The machine under the uplinks, read once a second from what the kernel keeps (no process is run): the whole player's CPU with the load averages over 1, 5 and 15 minutes; Outcast's own share, the core and its encoders together, with the encoders' alone; memory used and Outcast's own; the processor's temperature where the player has a sensor, amber from 70 °C and red from 80; and what goes out, the uplinks' total and the player's interface. |
 | Since | What happened since the core started, or since the card's **Clear**: dead-air events with their time in all and the last one; connections made again, in all and by uplink; errors, with the last one and its time; the peaks of CPU, Outcast's share, temperature and listeners; bytes carried and the uplinks' average rate; bytes lost and pieces dropped; and the last events with their times (dead air and back on air, an uplink lost and back, an error, the uplinks' start, the clearing). Clear starts the counts again from now, for every viewer; it is the page's one write and touches nothing else. |
 | Played | The titles the player showed, newest on top with its running time, each with the time it began and how long it ran. Twenty are kept. |
-| Level | A meter bridge across the page: left and right on a scaled trough with the zones marked (green to −12 dBFS, amber to −3, red above), the instant peak as a thin line, the held peak as a marker that falls after three seconds and turns red at full scale, and the dead-air floor as a dashed line where it is set. Readouts: the peak hold per channel, RMS over ten seconds, the highest peak of the last minute, balance in dB with the louder side named, overs (meter hops at full scale since the mark) and the floor with "on air" or the quiet seconds. Under them, the last minute: RMS left and right as two lines, the peaks above them, the floor dashed. "No level" means the tap is not measuring: nothing is playing. |
+| Level | A meter bridge across the page that moves with the sound: the core sends the page the tap's measurements about thirty times a second, each send the highest of every measurement since the one before, so no peak between two is missed. Left and right on a scaled trough with the zones marked (green to −12 dBFS, amber to −3, red above); the bars rise at once and fall at a programme meter's pace, 20 dB in 1.7 seconds; the instant peak is a thin line, the held peak a marker let go after three seconds and red at full scale; the dead-air floor is a dashed line where it is set. Readouts: the peak hold per channel, RMS over ten seconds, the highest peak of the last minute, balance in dB with the louder side named, overs (the tap's measurements at full scale since the Since card's mark, every one counted) and the floor with "on air" or the quiet seconds. Under them, the last minute, a point a second: RMS left and right as two lines, the peaks above them, the floor dashed, a gap wherever there was no level. The card's title says **live** while the page has the level's stream, and **each second** when it reads the status instead: the page in a browser without event streams, or behind something that holds them back. "No level" means the tap is not measuring: nothing is playing. |
 | Uplinks | One row per uplink: its name and id, its state as a badge, where it goes, its counters, and its last error while it is not up. The title says how many are up. |
 
 The header carries a clock, the time of the device looking at the page. Under it, a tab bar as Glass's manager has: **Dashboard**, **DJ mode** (the programme page, [[DJ-Mode]]) and **About**: what Outcast Uplink is, with its version, repository, wiki and releases; the [evo framework](https://evoframework.org) it is part of, with a code to scan; what it is built of, with the licences; and how to support it. About is a page of the core's at `/about` on the same port, like the other two.
@@ -58,7 +58,39 @@ In the Watching the programme section of the plugin's page:
 
 ## For your own page
 
-The dashboard is a page over one route: `http://<player>:8020/status.json` is the core's status as JSON, the same document the plugin reads, with `Access-Control-Allow-Origin: *`, so a page of your own on another host can poll it too. The fields are those of the status file described on [[Logging]]. The server answers `GET` and `HEAD` on `/` and `/status.json`, `POST /since/clear` (the counts started again, 204), 404 anything else, 405 any other method, holds eight connections at once and answers the rest with 503 and `Retry-After: 1`, so a flood never costs the player. The page fetches nothing from anywhere else: no script, no font, no stylesheet from outside the player, so it works on an isolated network.
+The dashboard is a page over two routes, both with `Access-Control-Allow-Origin: *`, so a page of your own on another host can use them too.
+
+`http://<player>:8020/status.json` is the core's status as JSON, the same document the plugin reads, to poll. The fields are those of the status file described on [[Logging]].
+
+`http://<player>:8020/level` is the level as it moves: server-sent events (`text/event-stream`; `new EventSource(...)` in a browser) on a connection that stays open.
+
+```text
+data: {"peak_db":[-6.3,-6.7],"rms_db":[-14.8,-15.6],"overs":0}
+
+data: {"none":true}
+```
+
+| Event | When | What is in it |
+| --- | --- | --- |
+| `peak_db`, `rms_db`, `overs` | About thirty times a second while something plays. | Peak and RMS per channel in dBFS to a tenth: the highest of every measurement the tap made since the event before (the tap measures every 1024 frames, 43 times a second at 44.1 kHz). `overs` is how many of those measurements stood at full scale. |
+| `none` | Once a second while there is no level. | Nothing is playing; it also tells a page the stream is alive. |
+
+```mermaid
+sequenceDiagram
+    participant T as The tap
+    participant R as Ring in shared memory
+    participant C as The core
+    participant P as The page
+    T->>R: A measurement every 1024 frames
+    P->>C: GET /level, kept open
+    loop Thirty times a second
+        C->>R: Every measurement since the last look
+        C-->>P: One event, the highest of them
+    end
+    P->>P: The bars drawn every frame, falling at a meter's pace
+```
+
+The server answers `GET` and `HEAD` on `/` and `/status.json`, `GET` on `/level`, `POST /since/clear` (the counts started again, 204), 404 anything else, 405 any other method. It holds eight requests at once and answers the rest with 503 and `Retry-After: 1`, so a flood never costs the player; the level's streams are counted apart, eight of them, a ninth answered 503, so pages left open never take a place a request needs. A page in a background tab closes its stream and opens it again when it is looked at. The page fetches nothing from anywhere else: no script, no font, no stylesheet from outside the player, so it works on an isolated network.
 
 ## What it is not
 

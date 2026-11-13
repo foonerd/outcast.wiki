@@ -45,7 +45,7 @@ Volumio's own way of sharing a player's logs, which carries the plugin's lines a
 
 ```json
 {
-  "version": "0.1.29",
+  "version": "0.1.30",
   "pid": 1234,
   "tag": "outcast",
   "started": 1762552800,
@@ -82,11 +82,11 @@ Volumio's own way of sharing a player's logs, which carries the plugin's lines a
 | `segments`, `bytes`, `lost` | Streams followed so far (one per format), bytes taken from the rings, bytes lost to the reader for falling behind the tap. |
 | `title` | The title the player last gave. |
 | `last_error` | The last thing that went wrong outside an uplink: a configuration that did not read, a dashboard port that could not be bound. |
-| `level` | The newest reading of the tap's meter: peak and RMS per channel in dBFS, and when. |
+| `level` | The level as the core's meter last read it, ten times a second: peak and RMS per channel in dBFS, the highest of every measurement the tap made since the read before, and when. Absent when nothing has been measured for half a second. The [[Dashboard]]'s `/level` sends the same thirty times a second. |
 | `dead_air`, `quiet_seconds` | Whether the programme has been below the dead-air level for the dead-air time, and for how long it has been quiet. |
 | `system` | The machine, read once a second: the whole player's CPU busy (percent of all cores) and the load averages; Outcast's share (`outcast_cpu_pct`, the core and its encoders) and the encoders' alone; memory used and total in MB, and Outcast's resident memory; the processor's temperature in °C (absent without a sensor); the uplinks' total output and the player's interface output in kbit/s, with the interface's name. Absent for the first second after the core starts. |
 | `dead_air_level` | The dead-air floor as set, in dBFS, for the page's meter. |
-| `since` | What happened since the mark (`at`, seconds since the epoch: the core's start or the dashboard's Clear): `dead_air_events`, `dead_air_seconds`, `dead_air_last`; `reconnects` and `reconnects_by` uplink id; `errors`, `error_last`, `error_last_at`; `cpu_peak`, `outcast_peak`, `temp_peak`, `listeners_peak`; `bytes` carried and `uplinks_kbps_avg`; `lost` and `dropped`; `overs` (meter hops at full scale); and `events`, the last twenty as `{at, kind, text}` with `kind` one of `dead`, `err`, `ok`, `info`. |
+| `since` | What happened since the mark (`at`, seconds since the epoch: the core's start or the dashboard's Clear): `dead_air_events`, `dead_air_seconds`, `dead_air_last`; `reconnects` and `reconnects_by` uplink id; `errors`, `error_last`, `error_last_at`; `cpu_peak`, `outcast_peak`, `temp_peak`, `listeners_peak`; `bytes` carried and `uplinks_kbps_avg`; `lost` and `dropped`; `overs` (the tap's measurements at full scale, every one counted); and `events`, the last twenty as `{at, kind, text}` with `kind` one of `dead`, `err`, `ok`, `info`. |
 | `played` | The last twenty titles the player showed, oldest first, as `{at, title}`. |
 | `dj` | DJ mode as the plugin reports it: `enabled`, the `block` in force and its `block_start`, the `next` block and `next_in` seconds, `yielded` when it stands back for the presenter; null when the plugin has said nothing. |
 | `insert` | The insert playing into the stream now, by name; empty when none. `since.inserts` counts them. |

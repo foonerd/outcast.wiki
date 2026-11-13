@@ -65,7 +65,7 @@ The tap is in the audio chain.
 Icecast: connected (icecast.example.net:8000/live.mp3)
 ```
 
-**Open the dashboard here** shows the same live, a second at a time, inside Volumio's page; **Open the dashboard in a new tab** puts it on a second screen. The [[Dashboard]] page has it all.
+**Open the dashboard here** shows the same live inside Volumio's page, the level as it moves and the rest a second at a time; **Open the dashboard in a new tab** puts it on a second screen. The [[Dashboard]] page has it all.
 
 <p align="center"><img src="images/dashboard.png" width="900" alt="The dashboard"></p>
 

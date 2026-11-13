@@ -107,6 +107,7 @@ The reason beside `waiting`, `connecting` or `error` is the uplink's own words, 
 | The page does not open from the button. | The address under the button is how the plugin thinks browsers reach the player; set **Dashboard address** to the name or address you use. |
 | The page says "the core does not answer". | The core is down, or the port changed. The status button says which. |
 | The page opened in a tab with no way back. | Use **Open the dashboard here** instead; or the page's own Close button. |
+| The Level card says "each second", and the bars step once a second. | The page does not have the level's stream and reads the status instead. Eight pages can hold the stream at once: close the ones left open on other devices and the page takes a place within five seconds. A proxy between the browser and the player that holds a response back until it ends does the same; open the page at the player's own address. |
 
 ## Still stuck
 
