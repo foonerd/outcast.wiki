@@ -47,11 +47,24 @@ The page checks what can be checked before anything is written; the message name
 | Not taken: a name of letters, digits, spaces, dots, dashes and underscores | The file's name held nothing usable; rename it on the device. |
 | The upload failed: the core does not answer | The page reached the player's address but not the core's port; the core is down, or the address under the button is not how this device reaches the player. |
 
+## Installing the plugin fails
+
+The install dialog shows the install script's lines; a refused install leaves nothing behind, so the next attempt starts clean.
+
+| Message | Meaning | What to do |
+| --- | --- | --- |
+| ERROR: no core binary for architecture … | The zip has no build for this player's architecture. | A release zip carries `armv7` (also for the universal Raspberry Pi image, `arm`), `armv8` and `x64`; a zip built by hand may not. Install the release. |
+| ERROR: the core binary for … does not run on this machine | The build for the detected architecture did not start here. | The player is not what its `VOLUMIO_ARCH` says, or the zip was built for another kernel; report it with the player's `/etc/os-release`. |
+| ERROR: npm is not on this player; the plugin's modules cannot be installed | The install makes the plugin's node modules on the player, as the plugin store asks, and found no npm. | Every Volumio player has it under `/usr/bin/npm`; a player without it is not a Volumio image the plugin knows. |
+| ERROR: the plugin's modules could not be installed from the npm registry; is the player online? | The modules are fetched from the npm registry at install, at the versions the zip's lock file pins, and the fetch failed. | Give the player the internet and install again; the install dialog's log names the registry's error. |
+| ERROR: the module … did not install | npm finished but the module is not in the plugin's folder. | Install again; if it stays, report it with the install dialog's log. |
+| ERROR: the sudoers entry did not validate | The rule that lets the plugin start and stop the core's unit was refused by `visudo`. | The player's sudo is unusual; report it. |
+
 ## Enabling the plugin fails
 
 | Message | Meaning | What to do |
 | --- | --- | --- |
-| The tap library for this player's architecture is missing from the plugin. | The zip did not carry `lib/<arch>/libevotap.so` for this player. | A release zip carries all four; a zip built by hand may not. Install the release. |
+| The tap library for this player's architecture is missing from the plugin. | The zip did not carry `lib/<arch>/libevotap.so` for this player. | A release zip carries all three builds; a zip built by hand may not. Install the release. |
 | The player's ALSA could not load the tap: … | The preflight, a second of sound through the tap into nothing, failed before anything was changed. | The reason follows; a player whose ALSA is unusual (a custom `asound.conf`) is the common cause. Nothing was changed. |
 | The audio chain did not take the tap; the change was taken back: … | The chain as written with the tap did not open; the plugin took its contribution back. | The player plays as before. The reason names the chain's problem; another plugin's contribution is the common cause. |
 | The core could not be started: … | The systemd unit did not start. | `journalctl -u outcast` on the player says why. |

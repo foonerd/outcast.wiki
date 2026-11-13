@@ -23,9 +23,9 @@ The versions are pinned by the repository's `components/*.lock` files; each is f
 
 ```mermaid
 flowchart LR
-    TAG["A tag, v0.1.28 say"] --> CI[GitHub Actions]
+    TAG["A tag, v0.1.29 say"] --> CI[GitHub Actions]
     CI --> CHECK["The check: format, lints,<br/>tests, docs, the plugin's tests"]
-    CHECK --> BUILD["Cross builds: arm, armv7, armv8, x64"]
+    CHECK --> BUILD["Cross builds: armv7, armv8, x64"]
     BUILD --> FETCH["The components fetched<br/>and verified against the evo key"]
     FETCH --> ZIP["The zip: MANIFEST and MANIFEST.sig inside"]
     ZIP --> SUMS[SHA256SUMS and SHA256SUMS.sig beside it]
@@ -33,7 +33,7 @@ flowchart LR
     PRE --> LATEST[Promoted by hand once tried on real players]
 ```
 
-Every release is built by GitHub Actions from a tag; nothing built on a workstation is an asset. The zip carries `build.json` naming the commit and `MANIFEST` with every file's SHA-256 and its Ed25519 signature; beside the assets sit `SHA256SUMS` and `SHA256SUMS.sig`. The key is the evo release key, in the repository as `keys/release-signing.pub`. To check a download by hand:
+Every release is built by GitHub Actions from a tag; nothing built on a workstation is an asset. The zip carries no node modules: the plugin's are made on the player at install from the npm registry, at the versions the zip's `package-lock.json` pins, as the plugin store asks of every plugin. The zip carries `build.json` naming the commit and `MANIFEST` with every file's SHA-256 and its Ed25519 signature; beside the assets sit `SHA256SUMS` and `SHA256SUMS.sig`. The key is the evo release key, in the repository as `keys/release-signing.pub`. To check a download by hand:
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey release-signing.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
