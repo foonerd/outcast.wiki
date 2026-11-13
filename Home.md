@@ -1,6 +1,6 @@
 # Outcast Uplink
 
-This wiki describes Outcast Uplink 0.1.31, the newest release. What changed and when is in the [changelog](https://github.com/foonerd/outcast/blob/main/CHANGELOG.md).
+This wiki describes Outcast Uplink 0.1.31, the latest release. What changed and when is in the [changelog](https://github.com/foonerd/outcast/blob/main/CHANGELOG.md).
 
 Outcast Uplink is part of the [evo framework](https://evoframework.org), and grew out of its work on evo-device-audio: taking a player's sound from its own audio chain without touching it, measuring it, carrying it on. Every name beginning with evo, evotap, evopeg and the rest, is a piece of that framework. The core's About page, beside the dashboard, says the same with a code to scan.
 
