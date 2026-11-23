@@ -1,6 +1,6 @@
 # Settings
 
-The plugin's page is one section per destination, then the programme watch and the status. Each section has its own Save; saving one section leaves the others as they are and tells the core to set up the uplinks again, which takes a second or two and never touches playback. A section switched off shows its switch alone.
+The plugin's page is one section per destination, then what belongs to the programme as a whole, in the order it happens: DJ mode, which makes the programme; the programme's level, as it leaves; the watch on it; and the status. Each section has its own Save; saving one section leaves the others as they are and tells the core to set up the uplinks again, which takes a second or two and never touches playback. A section switched off shows its switch alone.
 
 <p align="center"><img src="images/settings-icecast.png" width="760" alt="The Icecast section, switched on"></p>
 
@@ -14,6 +14,7 @@ The plugin's page is one section per destination, then the programme watch and t
 | Transport stream | A transport stream over TCP or UDP. | [[Transport-Stream]] |
 | HLS | HLS, and DASH beside it, on the player and on an origin or a bucket. | [[HLS-and-DASH]] |
 | DJ mode | The switch, and the buttons that open the programme page where the blocks, the inserts and the files are set. | [[DJ-Mode]] |
+| Programme level | The trim: how loud the programme leaves the player, for every destination at once. | [Programme level](#programme-level) |
 | Watching the programme | The dead-air watch and the dashboard's switch, port and address. | [[Status-and-Monitoring]], [[Dashboard]] |
 | Status | The buttons that open the dashboard, and the status button. | [[Status-and-Monitoring]] |
 
@@ -67,12 +68,42 @@ With **Keep the stream up** on (the default), the uplink stays up with silence o
 
 What listeners see as the stream's name, where the destination shows one: the Icecast mount's name, the network stream's ICY name.
 
+## Programme level
+
+The tap takes the player's stream bit for bit, at the level its tracks were mastered to. Most music of the last thirty years is mastered to full scale: its peaks touch 0 dBFS. A lossy encoder (MP3, AAC, Opus, Vorbis) makes peaks of its own on top of the ones it is fed, and fed full scale it has no room for them: they clip in the listener's decoder. Broadcast practice leaves that room before the encoder; the Audio Engineering Society's recommendation for streaming asks for peaks at −1 dB true peak or lower into a lossy encoder, and more at low bitrates.
+
+| Field | What it does |
+| --- | --- |
+| Trim | dB, from 0 to −12, to a tenth. 0, as installed, sends the programme exactly as the player plays it: nothing is touched, bit for bit. −3 is a sound start for MP3 or AAC at 128 kbit/s; −1 to −2 for the higher bitrates and for Opus. A comma for the decimal point is taken as meant. Level is never added: a number above 0 is refused. |
+
+```mermaid
+flowchart LR
+    PLAYER[The player's stream] --> TAP["The tap: bit for bit"]
+    TAP --> DAC["The sound card:<br/>never touched"]
+    TAP --> RING[(Ring)]
+    RING --> MIX["The core: an insert<br/>mixed in, when one plays"]
+    MIX --> TRIM["The trim:<br/>0 to −12 dB"]
+    TRIM --> UP["Every uplink's encoder,<br/>the recording too"]
+    TRIM -.->|"the level as sent"| METER["Status, dashboard,<br/>dead air, overs"]
+```
+
+What the trim is, and is not:
+
+- **One trim for everything sent out**: every uplink, the recording and the inserts alike. A lossless recording under a trim is the trimmed programme; leave the trim at 0 for a recording that is the player's stream bit for bit.
+- **Apart from the player**: what the player itself plays through its sound card is never touched, and the player's volume control changes nothing in what is sent. The tap sits ahead of the volume in the player's audio chain.
+- **A fixed number of dB, not a leveller**: every track comes down by the same amount; a quiet track stays quieter than a loud one.
+- **Nothing lost on the way**: under a trim the core carries the samples in 32 bits, so a 16-bit stream keeps every bit the trim gives it and the encoder decides what width goes out. A FLAC recording under a trim is therefore 24-bit.
+- **The level you read is the level sent**: the status, the dashboard's Level card and the dead-air watch all speak of the programme after the trim, so a dead-air level of −60 dBFS means −60 as a listener gets it. The dashboard names the trim on its Programme card and in the Level card's title.
+- **One-bit audio (DSD)** goes out as silence as before and has nothing to trim.
+
+Saving the section sets the uplinks up again, as every save does: a gap of a second or two in what is sent, none in what the player plays.
+
 ## Watching the programme
 
 | Field | What it does |
 | --- | --- |
 | Watch the programme | Say in the status, and on the dashboard, when the programme has gone silent. |
-| Dead-air level | dBFS; the programme below it counts as silent. −60 is the usual floor. |
+| Dead-air level | dBFS; the programme below it, as sent (after the trim), counts as silent. −60 is the usual floor. |
 | Dead-air time | Seconds of silence before the status says dead air; 0 never. |
 | Dashboard | The core's own live page on a port of the player. |
 | Dashboard port | The port the dashboard is served on; 8020 unless taken. |

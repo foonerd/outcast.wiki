@@ -25,7 +25,7 @@ The page checks what can be checked before anything is written; the message name
 | The dashboard address must be a host name or an IP address, without http:// or a port. | `studio-pi.lan` or `10.0.0.7`, nothing more. |
 | *Field* must hold no quotation marks or line breaks. | A name or a description. |
 | The folder must be an absolute path, starting with /. | The recording folder. |
-| *Field* must be from *min* to *max*. | A range the page states. |
+| *Field* must be from *min* to *max*. | A range the page states. For the trim: a number from −12 to 0, such as −3; level is never added, so 3 is refused. |
 | The settings could not be saved: … | The plugin's configuration could not be written; the reason follows. The player's `/data` is full or read-only. |
 
 ## The programme page refuses a save

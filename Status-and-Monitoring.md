@@ -8,7 +8,7 @@ The Status section's **Show status** button says what the player is playing as t
 | --- | --- |
 | Playing: 44100 Hz, 2 channels, S16_LE; 3 streams so far, 63.5 MB carried | The ring the core follows: the rate, the channels and the sample format of what the player sends to its sound card; how many streams (one per format the player played) and how many bytes it has taken. |
 | Nothing is playing | No ring: the player is stopped, or playing nothing through its audio chain. |
-| Level: peak −6.3 dBFS, RMS −14.8 dBFS | The newest reading of the tap's meter, the loudest channel. |
+| Level: peak −6.3 dBFS, RMS −14.8 dBFS | The newest reading of the tap's meter, the loudest channel, as sent: less the trim when one is set. |
 | Dead air: 42 s below the level | The programme has been below the dead-air level for longer than the dead-air time. |
 | The tap is in the audio chain | What the plugin registered is in place. |
 | The tap is not in the audio chain: … | The chain did not take it; [[Troubleshooting]] has the reasons. |
@@ -37,7 +37,7 @@ A **silence** mark beside a state means the uplink is carrying silence of its ow
 
 ## The dead-air watch
 
-With **Watch the programme** on, the core watches the programme's level from the tap's meter and says dead air when the programme has been below the **dead-air level** for longer than the **dead-air time**: the player playing silence, or playing nothing. The status says it with the seconds, the dashboard shows a red badge. −60 dBFS is the usual floor; 30 s the usual time; 0 s never.
+With **Watch the programme** on, the core watches the programme's level from the tap's meter, as it is sent (less the trim, when one is set on the page's Programme level section), and says dead air when the programme has been below the **dead-air level** for longer than the **dead-air time**: the player playing silence, or playing nothing. The status says it with the seconds, the dashboard shows a red badge. −60 dBFS is the usual floor; 30 s the usual time; 0 s never.
 
 ```mermaid
 stateDiagram-v2
