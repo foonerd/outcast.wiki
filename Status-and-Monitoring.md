@@ -13,8 +13,8 @@ The Status section's **Show status** button says what the player is playing as t
 | The tap is in the audio chain | What the plugin registered is in place. |
 | The tap is not in the audio chain: … | The chain did not take it; [[Troubleshooting]] has the reasons. |
 | The tap was taken out of the audio chain by a later change | Another plugin or a setting rewrote the chain without the tap; disable and enable the plugin to put it back. |
-| The tap is served by another plugin's copy of the same library | Two plugins ship the tap (Glass and Outcast both do); ALSA loads the last one in the chain, and it is the same build. Nothing to do. |
-| The tap is served by another plugin's library, not the same build | The other plugin's copy is a different build; the core's ring reader decides whether it fits, and says so in the status if it does not. Updating the older plugin resolves it. |
+| The tap is served by another plugin's copy of the same library | Two plugins on the player ship the tap (Glass and Outcast both do); ALSA loads the last one named in the audio chain for both, and it is the same file as Outcast's own, byte for byte. Nothing to do. |
+| The tap is served by another plugin's library, not the same build | The other plugin's copy serves both taps and is another build of the tap: most often the same version built another day (Glass builds the tap with each of its releases), sometimes a newer or an older one. The rings the tap writes are the contract between it and the core, with a version of their own that every evotap so far shares; a ring the core cannot read is refused, and the status says so. Nothing to do while the status shows what is playing and the uplinks carry it. |
 | Icecast: connected (radio.example.org:8000/radio.mp3) | One line per uplink: its name, its state, where it goes. |
 | RTMP: waiting, refused: … | An uplink that is not up, with its last error. |
 

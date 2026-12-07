@@ -76,7 +76,7 @@ The install dialog shows the install script's lines; a refused install leaves no
 | The core is not running. | The unit is down. | `sudo systemctl status outcast` on the player; the log says why. Disable and enable the plugin to reinstall the unit. |
 | The tap is not in the audio chain: … | The chain was written without the tap. | Disable and enable the plugin. |
 | The tap was taken out of the audio chain by a later change | Another plugin or an output change rewrote the chain. | Disable and enable the plugin to put it back. |
-| The tap is served by another plugin's library, not the same build | Two plugins ship the tap at different versions. | Update the older plugin; the core's ring reader says in the status if the other build does not fit. |
+| The tap is served by another plugin's library, not the same build | Another plugin on the player ships the tap too, and its copy, named last in the audio chain, serves both. It is another build, most often of the same version. | Nothing, while the status shows what is playing. If the status says the core cannot read the ring, update both plugins to their latest. |
 | Nothing is playing. | No ring. | The player is stopped, or plays through something that bypasses its chain. Start playback; if the status stays the same, check the chain with the lines above. |
 
 ## An uplink's reasons

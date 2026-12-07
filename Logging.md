@@ -45,7 +45,7 @@ Volumio's own way of sharing a player's logs, which carries the plugin's lines a
 
 ```json
 {
-  "version": "0.1.32",
+  "version": "0.1.33",
   "pid": 1234,
   "tag": "outcast",
   "started": 1762552800,
